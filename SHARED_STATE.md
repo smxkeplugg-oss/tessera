@@ -6,7 +6,7 @@
 - Gallery: https://tessera-458.pages.dev/gallery.html
 - API: https://tessera-api.smokemixlab.workers.dev (Cloudflare Worker `tessera-api`, D1 `tessera-registry`, binding `DB`)
 - Repo: https://github.com/smxkeplugg-oss/tessera
-- Last verified commit: pending (see the latest commit on `main`)
+- Last verified commit: abcf2ee54f9d8c8f0a831fe033bc05e293d8200f (code and site at this commit are checked live; this file is updated in the commit right after it)
 - Last verified on: 2027-01-01
 
 ## Live checks (2027-01-01)
