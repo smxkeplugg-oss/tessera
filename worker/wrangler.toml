@@ -1,0 +1,9 @@
+name = "tessera-api"
+main = "src/index.js"
+compatibility_date = "2027-01-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tessera-registry"
+database_id = "00b47ae9-dfdd-4ebe-8974-c4b8da20e20a"
