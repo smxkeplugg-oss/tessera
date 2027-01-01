@@ -1,1 +1,210 @@
-import{W as f,H as g,rgba as k}from"./core-gen.js";function T(o,a,b,l){const t=a.colors;o.fillStyle=a.bg,o.fillRect(0,0,f,g);const i=l.range(.2,.8)*f,e=l.range(.12,.5)*g,d=o.createRadialGradient(i,e,0,i,e,g*.75);d.addColorStop(0,t[1]),d.addColorStop(1,k(t[1],0)),o.save(),o.globalAlpha=a.light?.22:.4,o.fillStyle=d,o.fillRect(0,0,f,g),o.restore();const c=26+b.density*7,r=l.range(40,110),S=l.range(.004,.011),y=l.range(0,6.28),p=l.range(18,70),n=l.range(.008,.02),s=l.range(0,6.28),L=l.range(60,170),A=l.range(.0016,.005),m=l.range(0,6.28),v=l.range(-.18,.18),C=l.int(3,6);o.lineJoin="round",o.lineCap="round";for(let h=-2;h<c+2;h++){const M=h/(c-1),j=M*(g+500)-250;o.beginPath();for(let u=-40;u<=f+40;u+=10){const W=j+v*(u-f/2)+r*Math.sin(u*S+y+j*.0016)+p*Math.sin(u*n+s+j*.0031)+L*Math.sin(j*A+m+u*.0012);u===-40?o.moveTo(u,W):o.lineTo(u,W)}const I=t[(h%C+C)%C===0?t.length-1:Math.floor(M*3+h*.05+10)%t.length];o.strokeStyle=I,o.globalAlpha=.32+.5*l.rnd(),o.lineWidth=h%C===0?1.5:l.range(.8,3.4),o.stroke()}o.globalAlpha=1;const P=i,G=e;for(let h=1;h<=5;h++){o.beginPath();const M=h*l.range(34,52);o.ellipse(P,G,M*l.range(1.1,1.5),M,l.range(-.5,.5),0,Math.PI*2),o.strokeStyle=t[t.length-1],o.globalAlpha=.55-h*.06,o.lineWidth=3,o.stroke()}o.globalAlpha=1}function H(o,a,b,l,t,i){o.fillStyle=i,o.fillRect(a,b,l,t);const e=o.createLinearGradient(a,0,a+l,0);e.addColorStop(0,"rgba(255,255,255,0.16)"),e.addColorStop(.35,"rgba(255,255,255,0.02)"),e.addColorStop(.65,"rgba(0,0,0,0.05)"),e.addColorStop(1,"rgba(0,0,0,0.24)"),o.fillStyle=e,o.fillRect(a,b,l,t)}function w(o,a,b,l,t,i){o.fillStyle=i,o.fillRect(a,b,l,t);const e=o.createLinearGradient(0,b,0,b+t);e.addColorStop(0,"rgba(255,255,255,0.18)"),e.addColorStop(.35,"rgba(255,255,255,0.02)"),e.addColorStop(.65,"rgba(0,0,0,0.06)"),e.addColorStop(1,"rgba(0,0,0,0.26)"),o.fillStyle=e,o.fillRect(a,b,l,t)}function E(o,a,b,l){const t=a.colors;o.fillStyle=a.bg,o.fillRect(0,0,f,g);const i=4+b.density,e=f/i,d=Math.ceil(g/e)+1,c=g/d,r=Math.max(8,e*.1),S=[],y=[];for(let n=0;n<i;n++)S.push(t[(n+Math.floor(l.range(0,t.length)))%t.length]);for(let n=0;n<d;n++)y.push(t[(n*2+1+Math.floor(l.range(0,t.length)))%t.length]);for(let n=0;n<i;n++)H(o,n*e+r/2,0,e-r,g,S[n]);for(let n=0;n<d;n++)w(o,0,n*c+r/2,f,c-r,y[n]);const p=l.int(0,1);for(let n=0;n<d;n++)for(let s=0;s<i;s++)(s+n)%2===p&&H(o,s*e+r/2,n*c+r/2,e-r,c-r,S[s]);o.save(),o.globalAlpha=a.light?.18:.4,o.fillStyle=a.bg;for(let n=0;n<d;n++)for(let s=0;s<i;s++)(s+n)%2===p&&o.fillRect(s*e+r/2,(n+1)*c-r/2-2,e-r,5);o.restore()}function J(o,a,b,l){const t=a.colors;o.fillStyle=a.bg,o.fillRect(0,0,f,g);const i=10+b.density*4,e=l.int(0,t.length-1);o.save(),o.globalCompositeOperation=a.light?"source-over":"screen";for(let r=0;r<i;r++){const S=l.range(-.15,1.15)*f,y=l.range(-.08,1.08)*g,p=l.range(.38,.9)*f,n=t[(r+e)%t.length],s=o.createRadialGradient(S,y,0,S,y,p);s.addColorStop(0,k(n,a.light?.62:.55)),s.addColorStop(.5,k(n,a.light?.3:.26)),s.addColorStop(1,k(n,0)),o.fillStyle=s,o.globalAlpha=l.range(.7,1),o.fillRect(S-p,y-p,p*2,p*2)}o.restore();const d=o.createLinearGradient(0,0,0,g),c=t[0];d.addColorStop(0,k(c,.35)),d.addColorStop(.5,k(c,0)),d.addColorStop(1,k(c,.4)),o.fillStyle=d,o.fillRect(0,0,f,g)}function N(o,a,b,l){const t=a.colors;o.fillStyle=a.bg,o.fillRect(0,0,f,g);const i=o.createLinearGradient(0,0,f,g);i.addColorStop(0,k(t[0],a.light?.35:.55)),i.addColorStop(1,k(t[t.length-1],a.light?.2:.25)),o.fillStyle=i,o.fillRect(0,0,f,g);const e=54-b.density*5,d=l.range(-.5,.5),c=Math.cos(d),r=Math.sin(d),S=l.range(.005,.011),y=l.range(.004,.009),p=l.range(.003,.008),n=l.range(0,6.28),s=l.range(0,6.28),L=(m,v)=>{const C=.5+.5*(.62*Math.sin(m*S+v*y*.9+n)+.38*Math.sin(v*p-m*y*.7+s));return Math.min(1,Math.max(0,C))},A=Math.ceil(Math.hypot(f,g)/e/2)+1;for(let m=-A;m<=A;m++)for(let v=-A;v<=A;v++){const C=m*e,P=v*e,G=f/2+C*c-P*r,h=g/2+C*r+P*c;if(G<-e||G>f+e||h<-e||h>g+e)continue;const M=L(G,h);if(M<.06)continue;const j=(.14+.86*M)*e*.5;o.fillStyle=t[Math.min(t.length-1,Math.floor(M*t.length*.999))],o.globalAlpha=.92,o.beginPath(),o.arc(G,h,j,0,Math.PI*2),o.fill()}o.globalAlpha=1}export{N as halftone,J as mesh,T as topographic,E as woven;}
+import { W, H, rgba } from './core-gen.js';
+/* ---------- pattern families ---------- */
+
+function topographic(ctx, pal, spec, R) {
+  const col = pal.colors;
+  ctx.fillStyle = pal.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const gx = R.range(0.2, 0.8) * W;
+  const gy = R.range(0.12, 0.5) * H;
+  const glow = ctx.createRadialGradient(gx, gy, 0, gx, gy, H * 0.75);
+  glow.addColorStop(0, col[1]);
+  glow.addColorStop(1, rgba(col[1], 0));
+  ctx.save();
+  ctx.globalAlpha = pal.light ? 0.22 : 0.4;
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  const N = 26 + spec.density * 7;
+  const a1 = R.range(40, 110), f1 = R.range(0.004, 0.011), p1 = R.range(0, 6.28);
+  const a2 = R.range(18, 70), f2 = R.range(0.008, 0.02), p2 = R.range(0, 6.28);
+  const a3 = R.range(60, 170), f3 = R.range(0.0016, 0.005), p3 = R.range(0, 6.28);
+  const skew = R.range(-0.18, 0.18);
+  const thickEvery = R.int(3, 6);
+
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  for (let i = -2; i < N + 2; i++) {
+    const t = i / (N - 1);
+    const baseY = t * (H + 500) - 250;
+    ctx.beginPath();
+    for (let x = -40; x <= W + 40; x += 10) {
+      const y = baseY + skew * (x - W / 2)
+        + a1 * Math.sin(x * f1 + p1 + baseY * 0.0016)
+        + a2 * Math.sin(x * f2 + p2 + baseY * 0.0031)
+        + a3 * Math.sin(baseY * f3 + p3 + x * 0.0012);
+      if (x === -40) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    const c = col[(((i % thickEvery) + thickEvery) % thickEvery === 0 ? col.length - 1 : Math.floor(t * 3 + i * 0.05 + 10) % col.length)];
+    ctx.strokeStyle = c;
+    ctx.globalAlpha = 0.32 + 0.5 * R.rnd();
+    ctx.lineWidth = (i % thickEvery === 0) ? 1.5 : R.range(0.8, 3.4);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  // closed summit contours near a seeded high point
+  const sx = gx, sy = gy;
+  for (let k = 1; k <= 5; k++) {
+    ctx.beginPath();
+    const rad = k * R.range(34, 52);
+    ctx.ellipse(sx, sy, rad * R.range(1.1, 1.5), rad, R.range(-0.5, 0.5), 0, Math.PI * 2);
+    ctx.strokeStyle = col[col.length - 1];
+    ctx.globalAlpha = 0.55 - k * 0.06;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function ribbonV(ctx, x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+  const g = ctx.createLinearGradient(x, 0, x + w, 0);
+  g.addColorStop(0, 'rgba(255,255,255,0.16)');
+  g.addColorStop(0.35, 'rgba(255,255,255,0.02)');
+  g.addColorStop(0.65, 'rgba(0,0,0,0.05)');
+  g.addColorStop(1, 'rgba(0,0,0,0.24)');
+  ctx.fillStyle = g;
+  ctx.fillRect(x, y, w, h);
+}
+
+function ribbonH(ctx, x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+  const g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, 'rgba(255,255,255,0.18)');
+  g.addColorStop(0.35, 'rgba(255,255,255,0.02)');
+  g.addColorStop(0.65, 'rgba(0,0,0,0.06)');
+  g.addColorStop(1, 'rgba(0,0,0,0.26)');
+  ctx.fillStyle = g;
+  ctx.fillRect(x, y, w, h);
+}
+
+function woven(ctx, pal, spec, R) {
+  const col = pal.colors;
+  ctx.fillStyle = pal.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const n = 4 + spec.density; // columns
+  const bandW = W / n;
+  const rows = Math.ceil(H / bandW) + 1;
+  const bandH = H / rows;
+  const gap = Math.max(8, bandW * 0.1);
+
+  const vColors = [];
+  const hColors = [];
+  for (let i = 0; i < n; i++) vColors.push(col[(i + Math.floor(R.range(0, col.length))) % col.length]);
+  for (let j = 0; j < rows; j++) hColors.push(col[(j * 2 + 1 + Math.floor(R.range(0, col.length))) % col.length]);
+
+  // vertical ribbons
+  for (let i = 0; i < n; i++) {
+    ribbonV(ctx, i * bandW + gap / 2, 0, bandW - gap, H, vColors[i]);
+  }
+  // horizontal ribbons
+  for (let j = 0; j < rows; j++) {
+    ribbonH(ctx, 0, j * bandH + gap / 2, W, bandH - gap, hColors[j]);
+  }
+  // re-draw the vertical ribbon on every other crossing to get over / under
+  const parity = R.int(0, 1);
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < n; i++) {
+      if ((i + j) % 2 === parity) {
+        ribbonV(ctx, i * bandW + gap / 2, j * bandH + gap / 2, bandW - gap, bandH - gap, vColors[i]);
+      }
+    }
+  }
+  // thin shadow line under the over segments
+  ctx.save();
+  ctx.globalAlpha = pal.light ? 0.18 : 0.4;
+  ctx.fillStyle = pal.bg;
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < n; i++) {
+      if ((i + j) % 2 === parity) {
+        ctx.fillRect(i * bandW + gap / 2, (j + 1) * bandH - gap / 2 - 2, bandW - gap, 5);
+      }
+    }
+  }
+  ctx.restore();
+}
+
+function mesh(ctx, pal, spec, R) {
+  const col = pal.colors;
+  ctx.fillStyle = pal.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const blobs = 10 + spec.density * 4;
+  const offset = R.int(0, col.length - 1);
+  ctx.save();
+  ctx.globalCompositeOperation = pal.light ? 'source-over' : 'screen';
+  for (let i = 0; i < blobs; i++) {
+    const x = R.range(-0.15, 1.15) * W;
+    const y = R.range(-0.08, 1.08) * H;
+    const r = R.range(0.38, 0.9) * W;
+    const c = col[(i + offset) % col.length];
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, rgba(c, pal.light ? 0.62 : 0.55));
+    g.addColorStop(0.5, rgba(c, pal.light ? 0.3 : 0.26));
+    g.addColorStop(1, rgba(c, 0));
+    ctx.fillStyle = g;
+    ctx.globalAlpha = R.range(0.7, 1);
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  ctx.restore();
+
+  // one soft deep band for depth
+  const band = ctx.createLinearGradient(0, 0, 0, H);
+  const deep = col[0];
+  band.addColorStop(0, rgba(deep, 0.35));
+  band.addColorStop(0.5, rgba(deep, 0));
+  band.addColorStop(1, rgba(deep, 0.4));
+  ctx.fillStyle = band;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function halftone(ctx, pal, spec, R) {
+  const col = pal.colors;
+  ctx.fillStyle = pal.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // soft backplate so the dots sit on a gradient
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, rgba(col[0], pal.light ? 0.35 : 0.55));
+  bg.addColorStop(1, rgba(col[col.length - 1], pal.light ? 0.2 : 0.25));
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const s = 54 - spec.density * 5;
+  const ang = R.range(-0.5, 0.5);
+  const ca = Math.cos(ang), sa = Math.sin(ang);
+  const k1 = R.range(0.005, 0.011), k2 = R.range(0.004, 0.009), k3 = R.range(0.003, 0.008);
+  const ph1 = R.range(0, 6.28), ph2 = R.range(0, 6.28);
+  const field = (x, y) => {
+    const v = 0.5 + 0.5 * (0.62 * Math.sin(x * k1 + y * k2 * 0.9 + ph1) + 0.38 * Math.sin(y * k3 - x * k2 * 0.7 + ph2));
+    return Math.min(1, Math.max(0, v));
+  };
+  const half = Math.ceil(Math.hypot(W, H) / s / 2) + 1;
+  for (let i = -half; i <= half; i++) {
+    for (let j = -half; j <= half; j++) {
+      const dx = i * s, dy = j * s;
+      const x = W / 2 + dx * ca - dy * sa;
+      const y = H / 2 + dx * sa + dy * ca;
+      if (x < -s || x > W + s || y < -s || y > H + s) continue;
+      const t = field(x, y);
+      if (t < 0.06) continue;
+      const rad = (0.14 + 0.86 * t) * s * 0.5;
+      ctx.fillStyle = col[Math.min(col.length - 1, Math.floor(t * col.length * 0.999))];
+      ctx.globalAlpha = 0.92;
+      ctx.beginPath();
+      ctx.arc(x, y, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+
+export { topographic, woven, mesh, halftone };
