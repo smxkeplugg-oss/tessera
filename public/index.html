@@ -1,102 +1,113 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tessera: a word becomes a phone wallpaper</title>
-<meta name="description" content="Type a word or short phrase and get a phone wallpaper at 1080 x 2400 PNG. Pick a pattern and palette, or let the word choose. Free, no signup.">
-<meta name="theme-color" content="#0e0d1a">
-<link rel="stylesheet" href="/styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0d1a'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23fbbf24'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23ec4899'/%3E%3Crect x='6' y='17' width='9' height='9' fill='%238b5cf6'/%3E%3Crect x='17' y='6' width='9' height='9' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tessera: a word becomes a phone wallpaper</title>
+  <meta name="description" content="Type a word or short phrase and get a phone wallpaper at 1080 x 2400 PNG. Pick a pattern and palette, or let the word choose. Free, no signup.">
+  <meta name="theme-color" content="#0e0d1a">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0d1a'/%3E%3Crect x='6' y='6' width='9' height='9' fill='%23fbbf24'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%23ec4899'/%3E%3Crect x='6' y='17' width='9' height='9' fill='%238b5cf6'/%3E%3Crect x='17' y='6' width='9' height='9' fill='%232dd4bf'/%3E%3C/svg%3E">
 </head>
 <body>
-<header class="top">
-<a class="brand" href="/" aria-label="Tessera home">
-<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-<span>Tessera</span>
-</a>
-<nav class="nav" aria-label="Main">
-<a href="/gallery.html">Gallery</a>
-<a href="https://github.com/smxkeplugg-oss/tessera" rel="noopener">Source</a>
-</nav>
-</header>
-<main>
-<section class="hero" aria-labelledby="hero-title">
-<p class="kicker">Free wallpaper maker. No signup.</p>
-<h1 id="hero-title">Type a word.<br><em>Get a wallpaper.</em></h1>
-<p class="lede">A word or short phrase becomes a phone wallpaper at 1080 × 2400 PNG. The word sets the seed, the layout and the palette. Press <strong>New variation</strong> for a fresh take on the same word.</p>
-<div class="hero-cta">
-<a class="btn btn-primary" href="#studio">Make one</a>
-<a class="btn btn-ghost" href="/gallery.html">See the gallery</a>
-</div>
-<ol class="steps">
-<li><span>1</span>Type a word</li>
-<li><span>2</span>Pick a pattern and a palette, or let the word pick</li>
-<li><span>3</span>Download the PNG and set it on your phone</li>
-</ol>
-</section>
-<section class="studio" id="studio" aria-labelledby="studio-title">
-<div class="preview-col">
-<div class="phone" aria-hidden="true">
-<div class="phone-screen">
-<canvas id="preview" width="1080" height="2400" role="img" aria-label="Wallpaper preview"></canvas>
-<div class="phone-notch"></div>
-</div>
-</div>
-<p class="seed-line">Seed <code id="seed-value">…</code></p>
-</div>
-<div class="controls-col">
-<h2 id="studio-title" class="visually-hidden">Wallpaper studio</h2>
-<label class="field" for="word">
-<span class="label">Your word or phrase</span>
-<input id="word" name="word" type="text" value="aurora" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="e.g. moss, quiet harbor, 1999">
-</label>
-<fieldset class="field">
-<legend class="label">Pattern</legend>
-<div class="chips" id="pattern-chips" role="radiogroup" aria-label="Pattern"></div>
-</fieldset>
-<fieldset class="field">
-<legend class="label">Palette</legend>
-<div class="swatches" id="palette-chips" role="radiogroup" aria-label="Palette"></div>
-</fieldset>
-<div class="field">
-<label class="label" for="density">Density <output id="density-out" for="density">3</output></label>
-<input id="density" type="range" min="1" max="5" step="1" value="3">
-<div class="range-ends" aria-hidden="true"><span>Calm</span><span>Busy</span></div>
-</div>
-<div class="actions">
-<button class="btn btn-primary btn-big" id="variation" type="button">New variation</button>
-<button class="btn btn-accent btn-big" id="download" type="button">Download PNG</button>
-</div>
-<button class="btn btn-ghost btn-big" id="share" type="button">Copy share link</button>
-<p class="status" id="status" role="status" aria-live="polite">Ready. 1080 × 2400 PNG. Works offline after the page loads.</p>
-</div>
-</section>
-<section class="about" aria-labelledby="about-title">
-<h2>What Tessera does</h2>
-<div class="about-grid">
-<article>
-<h3>The word is the seed</h3>
-<p>Each word gets its own seed. The same word, pattern, palette, density and variation always give the same wallpaper. Share the link and your friend gets the same image.</p>
-</article>
-<article>
-<h3>Eight pattern families</h3>
-<p>Topographic lines, woven grid, soft mesh, halftone, ripple, letter tiles, contour rings and dot lattice. Nine palettes, five density steps.</p>
-</article>
-<article>
-<h3>Built for phones</h3>
-<p>Every file is a 1080 × 2400 PNG that fits a modern phone screen. The whole generator runs in your browser, so no upload is needed to make an image.</p>
-</article>
-<article>
-<h3>Saved to the gallery</h3>
-<p>Every seed you make joins the <a href="/gallery.html">public gallery</a>. Each seed is stored once, with a share link and a download counter.</p>
-</article>
-</div>
-</section>
-</main>
-<footer class="foot">
-<p>Tessera. Free, no signup. <a href="/gallery.html">Gallery</a> · <a href="https://github.com/smxkeplugg-oss/tessera" rel="noopener">Source code</a></p>
-</footer>
-<script type="module" src="/app.js"></script>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Tessera home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>Tessera</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/gallery.html">Gallery</a>
+      <a href="https://github.com/smxkeplugg-oss/tessera" rel="noopener">Source</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="kicker">Free wallpaper maker. No signup.</p>
+      <h1 id="hero-title">Type a word.<br><em>Get a wallpaper.</em></h1>
+      <p class="lede">A word or short phrase becomes a phone wallpaper at 1080 × 2400 PNG. The word sets the seed, the layout and the palette. Press <strong>New variation</strong> for a fresh take on the same word.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#studio">Make one</a>
+        <a class="btn btn-ghost" href="/gallery.html">See the gallery</a>
+      </div>
+      <ol class="steps">
+        <li><span>1</span>Type a word</li>
+        <li><span>2</span>Pick a pattern and a palette, or let the word pick</li>
+        <li><span>3</span>Download the PNG and set it on your phone</li>
+      </ol>
+    </section>
+
+    <section class="studio" id="studio" aria-labelledby="studio-title">
+      <div class="preview-col">
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <canvas id="preview" width="1080" height="2400" role="img" aria-label="Wallpaper preview"></canvas>
+            <div class="phone-notch"></div>
+          </div>
+        </div>
+        <p class="seed-line">Seed <code id="seed-value">…</code></p>
+      </div>
+
+      <div class="controls-col">
+        <h2 id="studio-title" class="visually-hidden">Wallpaper studio</h2>
+
+        <label class="field" for="word">
+          <span class="label">Your word or phrase</span>
+          <input id="word" name="word" type="text" value="aurora" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="e.g. moss, quiet harbor, 1999">
+        </label>
+
+        <fieldset class="field">
+          <legend class="label">Pattern</legend>
+          <div class="chips" id="pattern-chips" role="radiogroup" aria-label="Pattern"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="label">Palette</legend>
+          <div class="swatches" id="palette-chips" role="radiogroup" aria-label="Palette"></div>
+        </fieldset>
+
+        <div class="field">
+          <label class="label" for="density">Density <output id="density-out" for="density">3</output></label>
+          <input id="density" type="range" min="1" max="5" step="1" value="3">
+          <div class="range-ends" aria-hidden="true"><span>Calm</span><span>Busy</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary btn-big" id="variation" type="button">New variation</button>
+          <button class="btn btn-accent btn-big" id="download" type="button">Download PNG</button>
+        </div>
+        <button class="btn btn-ghost btn-big" id="share" type="button">Copy share link</button>
+        <p class="status" id="status" role="status" aria-live="polite">Ready. 1080 × 2400 PNG. Works offline after the page loads.</p>
+      </div>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title">What Tessera does</h2>
+      <div class="about-grid">
+        <article>
+          <h3>The word is the seed</h3>
+          <p>Each word gets its own seed. The same word, pattern, palette, density and variation always give the same wallpaper. Share the link and your friend gets the same image.</p>
+        </article>
+        <article>
+          <h3>Eight pattern families</h3>
+          <p>Topographic lines, woven grid, soft mesh, halftone, ripple, letter tiles, contour rings and dot lattice. Nine palettes, five density steps.</p>
+        </article>
+        <article>
+          <h3>Built for phones</h3>
+          <p>Every file is a 1080 × 2400 PNG that fits a modern phone screen. The whole generator runs in your browser, so no upload is needed to make an image.</p>
+        </article>
+        <article>
+          <h3>Saved to the gallery</h3>
+          <p>Every seed you make joins the <a href="/gallery.html">public gallery</a>. Each seed is stored once, with a share link and a download counter.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Tessera. Free, no signup. <a href="/gallery.html">Gallery</a> · <a href="https://github.com/smxkeplugg-oss/tessera" rel="noopener">Source code</a></p>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
